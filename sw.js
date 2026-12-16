@@ -1,10 +1,12 @@
-const V='planer-v11';
+const V='planer-v13';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./smiles-drawer.min.js','./pdf.min.js','./pdf.worker.min.js'];
 /* doczytywane w tle po instalacji (dźwięki, listy słówek, kreski) – aplikacja działa bez nich, ale po pobraniu także offline */
 const EXTRA=['hsk1','hsk2','hsk3','hsk4','hsk5','hsk6','jlpt5','jlpt4','jlpt3','jlpt2','topikA','thA1','thA2','thB1']
   .map(n=>'./data/'+n+'.json')
   .concat(['./lib/hanzi-writer.min.js','./lib/jsw.js','./lib/sqlw.js','./lib/sql-wasm.js','./lib/sql-wasm.wasm',
            './lib/cppw.js','./lib/jscpp.min.js','./lib/pyw.js',
+           './lib/ocr/tesseract.min.js','./lib/ocr/worker.min.js','./lib/ocr/tesseract-core-simd-lstm.wasm.js',
+           './lib/ocr/pol.traineddata.gz','./lib/ocr/eng.traineddata.gz',
            './lib/pyodide/pyodide.mjs','./lib/pyodide/pyodide.asm.js','./lib/pyodide/pyodide.asm.wasm',
            './lib/pyodide/python_stdlib.zip','./lib/pyodide/pyodide-lock.json']);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
